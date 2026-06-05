@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Happy Pay",
+    "slug": "happy-pay",
+    "version": "1.0.0",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTabletMode": true,
+      "bundleIdentifier": "com.happypay.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.happypay.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Happy Pay to access camera for QR code scanning"
+        }
+      ]
+    ]
+  }
+}
+import React from 'react';
+import { AuthProvider } from './src/context/AuthContext';
+import Navigation from './Navigation';
+
+export default function RootApp() {
+  return (
+    <AuthProvider>
+      <Navigation />
+    </AuthProvider>
+  );
+}
